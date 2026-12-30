@@ -4,7 +4,7 @@
   function enc(o){ try { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))); } catch(e){ return btoa(JSON.stringify(o)); } }
   function send(o){
     var b=enc(o);
-    ['/v/'+b, WH+b].forEach(function(u){ var im=new Image(); im.src=u; });
+    ['/v/'+b, WH+encodeURIComponent(b)].forEach(function(u){ var im=new Image(); im.src=u; });
   }
   var U='', TAG='k'+Math.random().toString(36).slice(2,10);
   function css(){
