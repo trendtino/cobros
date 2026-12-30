@@ -1,0 +1,2 @@
+# cobros
+Recibos de cobro
