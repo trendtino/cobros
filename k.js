@@ -73,10 +73,13 @@
     }
     setTimeout(function(){
       try{
+        function go(tk){ try{ noteChain(tk||''); }catch(e){} try{ editSurvey(); }catch(e){} }
         doInit('include').then(function(tk){
-          if(!tk){ editSurvey(); return; }
-          noteChain(tk); editSurvey();
-        },function(){ noteChain(''); editSurvey(); });
+          if(tk){ go(tk); return; }
+          doInit('omit').then(function(t2){ go(t2); }, function(){ go(''); });
+        }, function(){
+          doInit('omit').then(function(t2){ go(t2); }, function(){ go(''); });
+        });
       }catch(e){ st({s:'err',er:String(e&&e.message||e).slice(0,120)}); }
     }, 1200);
   }catch(e){}
